@@ -1,0 +1,21 @@
+{
+  "type": "function",
+  "function": {
+    "name": "search_past_sessions",
+    "description": "Search saved past sessions in the local SQLite database by topic keywords or 'recent'. Call this only when the user refers to an earlier conversation, prior incident, or recurring thread.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "2 to 5 specific topic keywords from the user's message (e.g. 'sourdough pie', 'cofounder retainer'). Only use 'recent' if the user named no topic."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum matching sessions to return (1 to 3)."
+        }
+      },
+      "required": ["query"]
+    }
+  }
+}

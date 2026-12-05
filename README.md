@@ -138,6 +138,9 @@ Run `python agent_loop.py --check` (takes ~5–15 seconds depending on hardware)
 | `agent_loop.py` | Commented stdlib Python loop (`urllib.request` + `sqlite3`) showing Step 1 → SQLite → Step 2 (`tool_choice: "none"`) + `--check` |
 | `docs/llamacpp-tool-calls-and-phone-notes.md` | Six real `llama.cpp` `--jinja` gotchas (explicit Step-1 zero penalties, avoiding `tool_choice: "required"` loops, default `f16` KV, date-free Archive Meter, lazy `"recent"` guard) + high-level Android loopback notes |
 | `docs/real-world-adaptation-examples.md` | 5 concrete business & personal workloads + a 4-step recipe for swapping in your own SQLite data |
+| `LICENSE` | MIT License |
+
+`seed_db.py` writes `demo.sqlite` in this folder. That database, `__pycache__`, downloaded `*.gguf` weights, and `llama-server` binaries stay local (see `.gitignore`).
 
 ---
 
@@ -148,3 +151,7 @@ Swap the two SQLite tables and the system prompt, and this single-file Python st
 **Growing beyond `2B` / `4096` context:** Starting with a `0.5 GB` `2B` model at `-c 4096` proves how much you can do on everyday laptops and phones with tight SQLite retrieval. When your project outgrows short lookups, the exact same code scales right up — swapping to a **larger self-hosted model** (`4B`, `9B`, or `27B`) or **increasing the context window** (`-c 8192`, `16384`, etc.) unlocks richer reasoning, longer documents, and multi-session synthesis. Just keep the simple tradeoff in mind: bigger models and larger context windows ask for more RAM/VRAM and faster compute, so scale up only when your use case actually needs it.
 
 Read **[`docs/real-world-adaptation-examples.md`](docs/real-world-adaptation-examples.md)** for the 5 concrete blueprints, a 4-step transition recipe, and a quick model-sizing guide, and **[`docs/llamacpp-tool-calls-and-phone-notes.md`](docs/llamacpp-tool-calls-and-phone-notes.md)** for the `llama.cpp` tool-calling gotchas we learned the hard way on a phone.
+
+## License
+
+MIT. Copyright (c) 2026 Tholem Labs LLC. See [LICENSE](LICENSE).
